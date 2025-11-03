@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Миротворчі місії Збройних Сил України</title>
+
+<!-- Іконки Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+  --yellow: #FFC107;
+  --black: #111;
+  --gray: #1E1E1E;
+  --light-gray: #2C2C2C;
+  --white: #F5F5F5;
+}
+
+/* ======== БАЗА ======== */
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--gray);
+  color: var(--white);
+}
+h1, h2, h3, h4 { margin: 0; font-weight: 700; }
+a { color: var(--yellow); text-decoration: none; transition: 0.3s; }
+a:hover { color: #ffde63; }
+
+/* ======== ХЕДЕР ======== */
+header {
+  background: var(--black);
+  padding: 14px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+header .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 1.2em;
+  color: var(--white);
+}
+header nav a {
+  margin-left: 20px;
+  font-weight: 500;
+  color: var(--white);
+}
+header nav a:hover { color: var(--yellow); }
+
+/* ======== ГЕРОЙ ======== */
+.hero {
+  background: url('ukr.png') center/cover no-repeat;
+  padding: 140px 20px;
+  text-align: left;
+  position: relative;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+}
+.hero .content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  padding-left: 60px;
+}
+.hero h1 {
+  font-size: 46px;
+  color: var(--yellow);
+  margin-bottom: 15px;
+}
+.hero p {
+  font-size: 18px;
+  line-height: 1.5;
+  color: #ddd;
+  margin-bottom: 30px;
+}
+.hero .btn {
+  display: inline-block;
+  background: var(--yellow);
+  color: #000;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.hero .btn:hover {
+  background: #ffde63;
+  transform: translateY(-2px);
+}
+
+/* ======== ОСНОВНИЙ КОНТЕЙНЕР ======== */
+main {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 60px auto;
+  padding: 0 20px;
+}
+
+/* ======== ПРО МІСІЇ ======== */
+.about {
+  background: var(--light-gray);
+  padding: 30px;
+  border-radius: 10px;
+}
+.about h2 {
+  color: var(--yellow);
+  margin-bottom: 15px;
+}
+.about p {
+  color: #ccc;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+/* ======== ГАЛЕРЕЯ ======== */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 15px;
+  margin-top: 40px;
+}
+.gallery img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+.gallery img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(255, 193, 7, 0.4);
+}
+
+/* ======== ОСТАННІ НОВИНИ ======== */
+.news {
+  background: #181818;
+  border-radius: 10px;
+  padding: 20px 25px;
+  box-shadow: 0 0 12px rgba(0,0,0,0.4);
+}
+.news h3 {
+  color: var(--yellow);
+  margin-bottom: 15px;
+  font-size: 20px;
+}
+.news-item {
+  border-bottom: 1px solid #2c2c2c;
+  padding: 12px 0;
+  transition: 0.3s;
+}
+.news-item:last-child { border-bottom: none; }
+.news-item a {
+  font-weight: 600;
+  color: #f1f1f1;
+  font-size: 16px;
+  display: inline-block;
+  line-height: 1.3;
+}
+.news-item a:hover {
+  color: var(--yellow);
+  transform: translateX(5px);
+}
+.news-item small {
+  color: #999;
+  font-size: 13px;
+}
+.news-item.highlight a {
+  color: var(--yellow);
+}
+.news-item.highlight a:hover {
+  color: #ffde63;
+}
+
+/* ======== ПІДТРИМАТИ ======== */
+.support {
+  background: var(--light-gray);
+  padding: 40px 30px;
+  border-radius: 10px;
+  text-align: center;
+  margin: 50px auto;
+  max-width: 900px;
+}
+.support h2 {
+  color: var(--yellow);
+  margin-bottom: 10px;
+}
+.support p {
+  color: #ccc;
+  font-size: 17px;
+  margin-bottom: 25px;
+}
+.support .btn-donate {
+  background: var(--yellow);
+  color: #111;
+  padding: 14px 36px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 18px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.support .btn-donate:hover {
+  background: #ffde63;
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px rgba(255,215,0,0.4);
+}
+
+/* ======== КОНТАКТИ ======== */
+#contact {
+  background: var(--light-gray);
+  padding: 40px 30px;
+  border-radius: 10px;
+  max-width: 900px;
+  margin: 50px auto;
+}
+#contact h2 {
+  color: var(--yellow);
+  margin-bottom: 15px;
+  text-align: center;
+}
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+input, textarea {
+  background: #222;
+  border: 1px solid #333;
+  color: #fff;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 15px;
+}
+button.send {
+  background: var(--yellow);
+  color: #111;
+  padding: 12px;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+button.send:hover {
+  background: #ffde63;
+  transform: translateY(-2px);
+}
+
+/* ======== ФУТЕР ======== */
+footer {
+  background: var(--black);
+  color: #aaa;
+  text-align: center;
+  padding: 25px;
+  margin-top: 60px;
+  font-size: 14px;
+}
+footer span { color: var(--yellow); }
+
+/* ======== АДАПТАЦІЯ ======== */
+@media (max-width: 900px) {
+  main { grid-template-columns: 1fr; }
+  .hero .content { padding-left: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <i class="fa-solid fa-shield-halved"></i>
+    <span>Збройні Сили України</span>
+  </div>
+  <nav>
+    <a href="#about">Місії</a>
+    <a href="#gallery">Фото</a>
+    <a href="#support">Підтримати</a>
+    <a href="#contact">Контакти</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="content">
+    <h1>Миротворчі місії Збройних Сил України</h1>
+    <p>Українські військовослужбовці з 1992 року беруть участь у міжнародних операціях з підтримання миру, допомагаючи відновити стабільність і безпеку у світі.</p>
+    <a href="#about" class="btn"><i class="fa-solid fa-circle-info"></i> Дізнатись більше</a>
+  </div>
+</section>
+
+<main>
+  <div class="about" id="about">
+    <h2>Про місії</h2>
+    <p>Збройні Сили України беруть участь у миротворчих місіях ООН, НАТО та ЄС у понад 20 країнах світу. Українські військові залучалися до операцій у Косово, Іраку, Ліберії, Лівані, Демократичній Республіці Конго, Малі та інших державах.</p>
+    <p>Основні завдання українських контингентів: розмінування, охорона гуманітарних конвоїв, евакуація, медична допомога, патрулювання, охорона баз і цивільних об’єктів.</p>
+    
+    <div class="gallery" id="gallery">
+      <img src="iraq.png" alt="Ірак — місія ЗСУ">
+      <img src="balkan.png" alt="Балкани — миротворці">
+      <img src="afrika2.png" alt="Африка — гуманітарна допомога">
+      <img src="mir.png" alt="Українські військові в місії ООН">
+    </div>
+  </div>
+
+  <aside class="news">
+    <h3><i class="fa-solid fa-newspaper"></i> Останні новини</h3>
+
+    <div class="news-item">
+      <a href="https://www.mil.gov.ua/news/2025/11/01/ukrainski-mirotvorci-rozpochaly-novu-fazu-misii-u-mali/" target="_blank">
+        Українські миротворці розпочали нову фазу місії у Малі
+      </a>
+      <br><small>1 листопада 2025, 13:45</small>
+    </div>
+
+    <div class="news-item">
+      <a href="https://www.mil.gov.ua/news/2025/10/29/pidrozdili-zsu-zavershili-operaciyu-z-rozminuvannya-u-liberii/" target="_blank">
+        Підрозділи ЗСУ завершили операцію з розмінування території у Ліберії
+      </a>
+      <br><small>29 жовтня 2025, 09:10</small>
+    </div>
+
+    <div class="news-item highlight">
+      <a href="https://www.mil.gov.ua/news/2025/10/27/u-kosovo-ukrainski-vijskovi-zabezpechuyut-ohoronu-gumanitarnyh-obiektiv/" target="_blank">
+        У Косово українські військові забезпечують охорону гуманітарних об’єктів
+      </a>
+      <br><small>27 жовтня 2025, 18:20</small>
+    </div>
+
+    <div class="news-item">
+      <a href="https://www.mil.gov.ua/news/2025/10/24/mirotvorci-ukraini-otrimali-podyaku-vid-komanduvannya-misii-oon/" target="_blank">
+        Миротворці України отримали подяку від командування місії ООН
+      </a>
+      <br><small>24 жовтня 2025, 11:00</small>
+    </div>
+  </aside>
+</main>
+
+<!-- ======== ПІДТРИМАТИ ======== -->
+<section class="support" id="support">
+  <h2><i class="fa-solid fa-hand-holding-heart"></i> Підтримати</h2>
+  <p>Ви можете допомогти українським військовим у миротворчих місіях, зробивши внесок на підтримку захисників України.</p>
+  <a href="https://savelife.in.ua/donate/" target="_blank">
+    <button class="btn-donate"><i class="fa-solid fa-donate"></i> Зробити донат</button>
+  </a>
+</section>
+
+<!-- ======== КОНТАКТИ ======== -->
+<section id="contact">
+  <h2><i class="fa-solid fa-envelope"></i> Контакти</h2>
+  <form>
+    <input type="text" placeholder="Ваше ім’я" required>
+    <input type="email" placeholder="Ваш email" required>
+    <textarea rows="4" placeholder="Ваше повідомлення..." required></textarea>
+    <button class="send">Надіслати</button>
+  </form>
+  <p style="margin-top:20px;text-align:center;">
+    📞 Телефон: <b>+380 (44) 454-44-51</b><br>
+    📧 Email: <a href="mailto:info@mil.gov.ua">info@mil.gov.ua</a><br>
+    🌐 Офіційний сайт: <a href="https://www.mil.gov.ua" target="_blank">mil.gov.ua</a>
+  </p>
+</section>
+
+<footer>
+  © 2025 <span>Миротворчі місії Збройних Сил України</span> | Створено у стилі офіційного сайту МОУ
+</footer>
+
+</body>
+</html>
